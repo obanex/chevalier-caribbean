@@ -193,6 +193,12 @@
   .menu-foot { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
   .menu-note { font-size: .9rem; color: var(--muted); max-width: 60ch; }
 
+  /* ---------- Gallery ---------- */
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .gallery-grid figure { margin: 0; }
+  .gallery-grid img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); box-shadow: 0 18px 40px -22px rgba(28,23,18,.45); }
+  .gallery-grid figcaption { font-size: .9rem; color: var(--muted); margin-top: 10px; }
+
   /* ---------- Specials ---------- */
   .specials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
   .special {
@@ -305,6 +311,7 @@
     .hero-logo { max-width: 300px; order: -1; }
     .menu-panel { grid-template-columns: 1fr; }
     .specials-grid, .values, .ways { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .foot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .foot-grid > :first-child { grid-column: 1 / -1; }
     section { padding: 72px 0; }
@@ -451,7 +458,7 @@
         <div class="dish has-photo"><img class="dish-photo" src="griyo-thumb.webp" alt="Griyo plate" width="200" height="200" loading="lazy"><div class="dish-body"><div class="dish-top"><h3>Griyo <span class="tag fav">Signature</span><small>Haitian Fried Pork</small></h3><span class="dots"></span><span class="price"><small>Med</small>$16<small>Lg</small>$19</span></div></div></div>
         <div class="dish has-photo"><img class="dish-photo" src="poul-fri-thumb.webp" alt="Poul fri plate" width="200" height="200" loading="lazy"><div class="dish-body"><div class="dish-top"><h3>Poul Fri<small>Haitian Fried Chicken</small></h3><span class="dots"></span><span class="price"><small>Med</small>$16<small>Lg</small>$19</span></div></div></div>
         <div class="dish has-photo"><img class="dish-photo" src="koden-fri-thumb.webp" alt="Koden fri plate" width="200" height="200" loading="lazy"><div class="dish-body"><div class="dish-top"><h3>Koden Fri<small>Haitian Fried Turkey</small></h3><span class="dots"></span><span class="price"><small>Med</small>$18<small>Lg</small>$21</span></div></div></div>
-        <div class="dish"><div class="dish-top"><h3>Kabrit<small>Seasoned Haitian Goat</small></h3><span class="dots"></span><span class="price"><small>Med</small>$21<small>Lg</small>$24</span></div></div>
+        <div class="dish has-photo"><img class="dish-photo" src="kabrit-thumb.webp" alt="Fried kabrit (goat) on a platter" width="200" height="200" loading="lazy"><div class="dish-body"><div class="dish-top"><h3>Kabrit<small>Seasoned Haitian Goat</small></h3><span class="dots"></span><span class="price"><small>Med</small>$21<small>Lg</small>$24</span></div></div></div>
         <div class="dish has-photo"><img class="dish-photo" src="ke-bef-thumb.webp" alt="Ke bèf (oxtail) plate" width="200" height="200" loading="lazy"><div class="dish-body"><div class="dish-top"><h3>Ke Bèf<small>Slow-Cooked Oxtail</small></h3><span class="dots"></span><span class="price"><small>Med</small>$21<small>Lg</small>$24</span></div></div></div>
         <div class="dish has-photo"><img class="dish-photo" src="legim-thumb.webp" alt="Legim plate with white rice" width="200" height="200" loading="lazy"><div class="dish-body"><div class="dish-top"><h3>Legim<small>Traditional Haitian Vegetable Stew</small></h3><span class="dots"></span><span class="price"><small>Med</small>$16<small>Lg</small>$19</span></div></div></div>
         <div class="dish has-photo"><img class="dish-photo" src="lalo-thumb.webp" alt="Lalo plate with white rice" width="200" height="200" loading="lazy"><div class="dish-body"><div class="dish-top"><h3>Lalo<small>Traditional Haitian Jute Leaf Stew</small></h3><span class="dots"></span><span class="price"><small>Med</small>$18<small>Lg</small>$21</span></div></div></div>
@@ -464,11 +471,11 @@
         <div class="dish has-photo"><img class="dish-photo" src="diri-kole-thumb.webp" alt="A bowl of diri kole (rice and beans)" width="200" height="200" loading="lazy"><div class="dish-body"><div class="dish-top"><h3>Diri Kole<small>Rice &amp; Beans</small></h3><span class="dots"></span><span class="price">$7.50</span></div></div></div>
         <div class="dish has-photo"><img class="dish-photo" src="diri-djondjon-thumb.webp" alt="A bowl of diri djondjon (black mushroom rice)" width="200" height="200" loading="lazy"><div class="dish-body"><div class="dish-top"><h3>Diri Djondjon<small>Black Mushroom Rice</small></h3><span class="dots"></span><span class="price">$8.50</span></div></div></div>
         <div class="dish has-photo"><img class="dish-photo" src="bannann-peze-thumb.webp" alt="Bannann peze (fried plantains) with pikliz" width="200" height="200" loading="lazy"><div class="dish-body"><div class="dish-top"><h3>Bannann Peze<small>Fried Plantains</small></h3><span class="dots"></span><span class="price">$5.50</span></div></div></div>
-        <div class="dish"><div class="dish-top"><h3>Macaroni au Gratin<small>Haitian mac &amp; cheese</small></h3><span class="dots"></span><span class="price">$6</span></div></div>
-        <div class="dish"><div class="dish-top"><h3>Extra Pikliz<small>Spicy pickled slaw</small></h3><span class="dots"></span><span class="price">$1</span></div></div>
-        <div class="dish"><div class="dish-top"><h3>Extra Sòs Pwa<small>Bean sauce</small></h3><span class="dots"></span><span class="price">$2</span></div></div>
+        <div class="dish has-photo"><img class="dish-photo" src="macaroni-thumb.webp" alt="A pan of baked macaroni au gratin" width="200" height="200" loading="lazy"><div class="dish-body"><div class="dish-top"><h3>Macaroni au Gratin<small>Haitian mac &amp; cheese</small></h3><span class="dots"></span><span class="price">$6</span></div></div></div>
+        <div class="dish has-photo"><img class="dish-photo" src="pikliz-thumb.webp" alt="A bowl of pikliz (spicy pickled slaw)" width="200" height="200" loading="lazy"><div class="dish-body"><div class="dish-top"><h3>Extra Pikliz<small>Spicy pickled slaw</small></h3><span class="dots"></span><span class="price">$1</span></div></div></div>
+        <div class="dish has-photo"><img class="dish-photo" src="sos-pwa-thumb.webp" alt="A bowl of sòs pwa (bean sauce)" width="200" height="200" loading="lazy"><div class="dish-body"><div class="dish-top"><h3>Extra Sòs Pwa<small>Bean sauce</small></h3><span class="dots"></span><span class="price">$2</span></div></div></div>
         <div class="dish"><div class="dish-top"><h3>Extra Sauce<small></small></h3><span class="dots"></span><span class="price">$1</span></div></div>
-        <div class="dish"><div class="dish-top"><h3>Pate Kòde <span class="tag fav">Haitian</span><small>Traditional Haitian Stuffed Pastry</small></h3><span class="dots"></span><span class="price">$10 · $12 · $15</span></div><p>Ask about available fillings.</p></div>
+        <div class="dish has-photo"><img class="dish-photo" src="pate-kode-thumb.webp" alt="A pate kòde with a cup of pikliz" width="200" height="200" loading="lazy"><div class="dish-body"><div class="dish-top"><h3>Pate Kòde <span class="tag fav">Haitian</span><small>Traditional Haitian Stuffed Pastry</small></h3><span class="dots"></span><span class="price">$10 · $12 · $15</span></div><p>Ask about available fillings.</p></div></div>
       </div>
 
       <div class="menu-panel" role="tabpanel" id="p-drinks" aria-labelledby="t-drinks">
@@ -490,6 +497,24 @@
           <a href="menu.webp" class="btn btn-outline" target="_blank" rel="noopener">View Printable Menu</a>
           <a href="https://order.toasttab.com/online/chevalier-caribbean-restaurant-nj" class="btn btn-green">Order Online</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery" id="gallery">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">From Our Kitchen</p>
+        <h2>Made fresh, plated with pride.</h2>
+      </div>
+      <div class="gallery-grid">
+        <figure class="reveal"><img src="gallery-spread.webp" alt="A spread of legim, diri kole with peppers, lalo with crab, and a platter of fried kabrit, marinad, bannann peze and macaroni au gratin" width="800" height="600" loading="lazy"><figcaption>The full spread</figcaption></figure>
+        <figure class="reveal"><img src="gallery-pwason.webp" alt="Whole fried fish with bannann peze, marinad, pikliz, lettuce, tomato and peppers" width="800" height="600" loading="lazy"><figcaption>Pwason fri</figcaption></figure>
+        <figure class="reveal"><img src="gallery-platter.webp" alt="A platter of fried kabrit, marinad, bannann peze and macaroni au gratin" width="800" height="600" loading="lazy"><figcaption>Fritay platter</figcaption></figure>
+        <figure class="reveal"><img src="gallery-lalo.webp" alt="Lalo with crab beside diri kole garnished with peppers and tomato" width="800" height="600" loading="lazy"><figcaption>Lalo &amp; diri kole</figcaption></figure>
+        <figure class="reveal"><img src="gallery-poul.webp" alt="Chicken in sauce topped with red onion, next to a plate of diri kole" width="800" height="600" loading="lazy"><figcaption>Chicken &amp; diri kole</figcaption></figure>
+        <figure class="reveal"><img src="gallery-sos-pwa.webp" alt="Lalo with crab, a bowl of sòs pwa and white rice" width="800" height="600" loading="lazy"><figcaption>Lalo, sòs pwa &amp; diri blan</figcaption></figure>
       </div>
     </div>
   </section>
