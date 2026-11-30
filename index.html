@@ -193,11 +193,33 @@
   .menu-foot { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
   .menu-note { font-size: .9rem; color: var(--muted); max-width: 60ch; }
 
-  /* ---------- Gallery ---------- */
-  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .gallery-grid figure { margin: 0; }
-  .gallery-grid img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); box-shadow: 0 18px 40px -22px rgba(28,23,18,.45); }
-  .gallery-grid figcaption { font-size: .9rem; color: var(--muted); margin-top: 10px; }
+  /* ---------- Gallery slideshow ---------- */
+  .slideshow { position: relative; max-width: 820px; margin: 0 auto; }
+  .slides {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    border-radius: var(--radius); box-shadow: 0 24px 50px -24px rgba(28,23,18,.5); scrollbar-width: none;
+  }
+  .slides::-webkit-scrollbar { display: none; }
+  .slides:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+  .slide { flex: 0 0 100%; margin: 0; position: relative; scroll-snap-align: center; }
+  .slide img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .slide figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 26px 20px; color: #fff;
+    font-family: "Fraunces", serif; font-weight: 600; font-size: 1.3rem;
+    background: linear-gradient(transparent, rgba(20,14,8,.65));
+  }
+  .slide-btn {
+    position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%;
+    border: 0; background: rgba(255,252,244,.92); color: var(--ink); cursor: pointer; display: grid; place-items: center;
+    box-shadow: 0 6px 18px -6px rgba(28,23,18,.45); transition: background .2s;
+  }
+  .slide-btn:hover { background: #fff; }
+  .slide-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .slide-btn.prev { left: 14px; }
+  .slide-btn.next { right: 14px; }
+  .slide-dots { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+  .slide-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 999px; background: rgba(28,23,18,.22); cursor: pointer; transition: width .3s, background .3s; }
+  .slide-dots button[aria-current="true"] { width: 28px; background: var(--gold); }
 
   /* ---------- Specials ---------- */
   .specials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
@@ -302,6 +324,7 @@
     .reveal { opacity: 1; transform: none; transition: none; }
     .ticker-track { animation: none; }
     html { scroll-behavior: auto; }
+    .slides { scroll-behavior: auto; }
   }
 
   /* ---------- Responsive ---------- */
@@ -311,7 +334,10 @@
     .hero-logo { max-width: 300px; order: -1; }
     .menu-panel { grid-template-columns: 1fr; }
     .specials-grid, .values, .ways { grid-template-columns: 1fr; }
-    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .slide figcaption { font-size: 1.05rem; padding: 36px 18px 14px; }
+    .slide-btn { width: 40px; height: 40px; }
+    .slide-btn.prev { left: 10px; }
+    .slide-btn.next { right: 10px; }
     .foot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .foot-grid > :first-child { grid-column: 1 / -1; }
     section { padding: 72px 0; }
@@ -508,13 +534,25 @@
         <p class="eyebrow">From Our Kitchen</p>
         <h2>Made fresh, plated with pride.</h2>
       </div>
-      <div class="gallery-grid">
-        <figure class="reveal"><img src="gallery-spread.webp" alt="A spread of legim, diri kole with peppers, lalo with crab, and a platter of fried kabrit, marinad, bannann peze and macaroni au gratin" width="800" height="600" loading="lazy"><figcaption>The full spread</figcaption></figure>
-        <figure class="reveal"><img src="gallery-pwason.webp" alt="Whole fried fish with bannann peze, marinad, pikliz, lettuce, tomato and peppers" width="800" height="600" loading="lazy"><figcaption>Pwason fri</figcaption></figure>
-        <figure class="reveal"><img src="gallery-platter.webp" alt="A platter of fried kabrit, marinad, bannann peze and macaroni au gratin" width="800" height="600" loading="lazy"><figcaption>Fritay platter</figcaption></figure>
-        <figure class="reveal"><img src="gallery-lalo.webp" alt="Lalo with crab beside diri kole garnished with peppers and tomato" width="800" height="600" loading="lazy"><figcaption>Lalo &amp; diri kole</figcaption></figure>
-        <figure class="reveal"><img src="gallery-poul.webp" alt="Chicken in sauce topped with red onion, next to a plate of diri kole" width="800" height="600" loading="lazy"><figcaption>Chicken &amp; diri kole</figcaption></figure>
-        <figure class="reveal"><img src="gallery-sos-pwa.webp" alt="Lalo with crab, a bowl of sòs pwa and white rice" width="800" height="600" loading="lazy"><figcaption>Lalo, sòs pwa &amp; diri blan</figcaption></figure>
+      <div class="slideshow reveal" role="region" aria-roledescription="carousel" aria-label="Photos from our kitchen">
+        <div class="slides" tabindex="0">
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 6"><img src="gallery-spread.webp" alt="A spread of legim, diri kole with peppers, lalo with crab, and a platter of fried kabrit, marinad, bannann peze and macaroni au gratin" width="1200" height="900"><figcaption>The full spread</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 6"><img src="gallery-pwason.webp" alt="Whole fried fish with bannann peze, marinad, pikliz, lettuce, tomato and peppers" width="1200" height="900" loading="lazy"><figcaption>Pwason fri</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 6"><img src="gallery-platter.webp" alt="A platter of fried kabrit, marinad, bannann peze and macaroni au gratin" width="1200" height="900" loading="lazy"><figcaption>Fritay platter</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="4 of 6"><img src="gallery-lalo.webp" alt="Lalo with crab beside diri kole garnished with peppers and tomato" width="1200" height="900" loading="lazy"><figcaption>Lalo &amp; diri kole</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="5 of 6"><img src="gallery-poul.webp" alt="Chicken in sauce topped with red onion, next to a plate of diri kole" width="1200" height="900" loading="lazy"><figcaption>Chicken &amp; diri kole</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="6 of 6"><img src="gallery-sos-pwa.webp" alt="Lalo with crab, a bowl of sòs pwa and white rice" width="1200" height="900" loading="lazy"><figcaption>Lalo, sòs pwa &amp; diri blan</figcaption></figure>
+        </div>
+        <button type="button" class="slide-btn prev" aria-label="Previous photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button type="button" class="slide-btn next" aria-label="Next photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        <div class="slide-dots">
+          <button type="button" aria-label="Show photo 1" aria-current="true"></button>
+          <button type="button" aria-label="Show photo 2" aria-current="false"></button>
+          <button type="button" aria-label="Show photo 3" aria-current="false"></button>
+          <button type="button" aria-label="Show photo 4" aria-current="false"></button>
+          <button type="button" aria-label="Show photo 5" aria-current="false"></button>
+          <button type="button" aria-label="Show photo 6" aria-current="false"></button>
+        </div>
       </div>
     </div>
   </section>
@@ -695,6 +733,39 @@
     links.classList.remove('open');
     toggle.setAttribute('aria-expanded', 'false');
   }));
+
+  // Gallery slideshow: swipe or arrows, auto-advances while on screen
+  const show = document.querySelector('.slideshow');
+  if (show) {
+    const track = show.querySelector('.slides');
+    const slides = [...track.children];
+    const dots = [...show.querySelectorAll('.slide-dots button')];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 0, timer = null, visible = false, paused = false;
+    const go = i => track.scrollTo({ left: ((i + slides.length) % slides.length) * track.clientWidth });
+    track.addEventListener('scroll', () => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i === current) return;
+      current = i;
+      dots.forEach((d, k) => d.setAttribute('aria-current', k === i));
+    }, { passive: true });
+    const stop = () => { clearInterval(timer); timer = null; };
+    const start = () => {
+      stop();
+      if (!still && visible && !paused && !document.hidden) timer = setInterval(() => go(current + 1), 5000);
+    };
+    show.querySelector('.prev').addEventListener('click', () => { go(current - 1); start(); });
+    show.querySelector('.next').addEventListener('click', () => { go(current + 1); start(); });
+    dots.forEach((d, k) => d.addEventListener('click', () => { go(k); start(); }));
+    const hold = on => () => { paused = on; start(); };
+    show.addEventListener('mouseenter', hold(true));
+    show.addEventListener('mouseleave', hold(false));
+    show.addEventListener('focusin', hold(true));
+    show.addEventListener('focusout', hold(false));
+    track.addEventListener('touchstart', () => { paused = true; stop(); }, { passive: true });
+    document.addEventListener('visibilitychange', start);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }, { threshold: .4 }).observe(show);
+  }
 
   // Menu tabs
   const tabs = document.querySelectorAll('.tab');
