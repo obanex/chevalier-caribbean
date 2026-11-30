@@ -14,7 +14,7 @@ Order online: https://order.toasttab.com/online/chevalier-caribbean-restaurant-n
 - `menu.webp` — printable menu
 - `griyo.webp` — griyo plate photo (Our Story)
 - `*-thumb.webp` — dish photo thumbnails on the menu (griyo, poul fri, koden fri, ke bèf, legim, lalo, pwason, diri blan, diri kole, diri djondjon, bannann peze, kabrit, macaroni, pikliz, sòs pwa, pate kòde)
-- `gallery-*.webp` — "From Our Kitchen" slideshow photos
+- `gallery-*.webp` — "From Our Kitchen" slideshow photos (the slideshow also reuses `griyo.webp`)
 
 ## Preview locally
 
