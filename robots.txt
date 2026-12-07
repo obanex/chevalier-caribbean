@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chevaliercaribbean.com/sitemap.xml
